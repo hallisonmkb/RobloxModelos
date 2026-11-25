@@ -15,6 +15,7 @@ local OURS = {
 	RS:FindFirstChild("Shared"),
 	RS:FindFirstChild("Game"),
 	SPS and SPS:FindFirstChild("Client"),
+	SPS and SPS:FindFirstChild("GameClient"), -- interface dos jogos com pasta própria no cliente
 }
 local function isOurs(i: Instance): boolean
 	for _, r in OURS do
