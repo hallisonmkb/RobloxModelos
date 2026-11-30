@@ -1,13 +1,29 @@
 # Modelos reaproveitáveis
 
-Peças criadas nos jogos (insetos em `roblox-kit-base`; aliens em `resgate-galactico`), guardadas aqui
-para usar noutros jogos. Tudo é **código Luau**: não há ficheiros `.rbxm`. Os modelos são
-montados por código quando o jogo arranca, e o cenário é criado ao colar um script na
-Command Bar do Studio.
+Peças criadas nos jogos Roblox do hallisonmkb, guardadas aqui para usar nos próximos. Tudo é
+**código Luau** (e alguns scripts PowerShell): não há ficheiros `.rbxm`. Os modelos são montados
+por código quando o jogo arranca.
 
-Cópia atualizada a 24/11/2026 (commit 31f5619 do RobloxInsetos). A versão "oficial"
-continua no repositório https://github.com/hallisonmkb/RobloxInsetos. Se lá mudar
-alguma coisa, volte a copiar.
+| O que procura | Onde está |
+| --- | --- |
+| Começar um jogo novo: o que levar, como publicar, Robux, tradução, erros a evitar | [GUIA-NOVO-JOGO.md](GUIA-NOVO-JOGO.md) |
+| Tradução para inglês/espanhol, modo foto, ícones e capas | [Resgate Galáctico](#resgate-galáctico-pasta-resgategalactico), "Peças que se levam sozinhas" |
+| Caçadores com IA, chefes, animais importados, loja com Robux, zoo, mundo por código | [Resgate Galáctico](#resgate-galáctico-pasta-resgategalactico), "Sistemas que vêm em conjunto" |
+| Insetos feitos por código, ovos, fazenda, níveis | [Insetos](#insetos-e-cenário) |
+| Montanhas, muro e mapa de zonas | [Como usar o cenário](#como-usar-o-cenário-montanhas-e-muro) |
+| Limpar backdoors depois de usar a Toolbox | `Ferramentas/LimpezaScripts.luau` |
+
+Estas pastas são **cópias**: a versão oficial de cada jogo está no seu repositório. Quando algo
+melhorar num jogo, copiar de novo para aqui.
+
+| Origem | Repositório | Última cópia |
+| --- | --- | --- |
+| Insetos (`roblox-kit-base`) | https://github.com/hallisonmkb/RobloxInsetos | 24/11/2026 (commit 31f5619) |
+| Resgate Galáctico | https://github.com/hallisonmkb/RobloxResgateGalactico | 30/11/2026 (commit 0a727c9) |
+
+---
+
+# Insetos e cenário
 
 ## Conteúdo
 
@@ -81,7 +97,7 @@ Os valores de ajuste estão no topo de cada script (`SEMENTE`, `ALTURA_MAX`, `NE
 
 # Resgate Galáctico (pasta `ResgateGalactico/`)
 
-Cópia de 30/11/2026 (commit 0a727c9 do RobloxResgateGalactico) do jogo dos aliens: escavar
+O jogo dos aliens: escavar
 criaturas, fugir dos caçadores, laboratório, zoo, loja com Robux e tradução. A versão "oficial"
 continua em https://github.com/hallisonmkb/RobloxResgateGalactico.
 
