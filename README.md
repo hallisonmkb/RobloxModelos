@@ -1,6 +1,6 @@
 # Modelos reaproveitáveis
 
-Peças criadas no projeto `roblox-kit-base` (jogo de exemplo dos insetos), guardadas aqui
+Peças criadas nos jogos (insetos em `roblox-kit-base`; aliens em `resgate-galactico`), guardadas aqui
 para usar noutros jogos. Tudo é **código Luau**: não há ficheiros `.rbxm`. Os modelos são
 montados por código quando o jogo arranca, e o cenário é criado ao colar um script na
 Command Bar do Studio.
@@ -76,3 +76,48 @@ alguém que chame `ZoneEnemy.start()` (no kit, isso é feito automaticamente).
 
 Os valores de ajuste estão no topo de cada script (`SEMENTE`, `ALTURA_MAX`, `NEVE`,
 `MARGEM`, `MODELO`, …).
+
+---
+
+# Resgate Galáctico (pasta `ResgateGalactico/`)
+
+Cópia de 30/11/2026 (commit 0a727c9 do RobloxResgateGalactico) do jogo dos aliens: escavar
+criaturas, fugir dos caçadores, laboratório, zoo, loja com Robux e tradução. A versão "oficial"
+continua em https://github.com/hallisonmkb/RobloxResgateGalactico.
+
+Está a cópia inteira do jogo, porque muitos módulos dependem uns dos outros (quase todos usam a
+`Config`, o `Stats` e o `World`). Para começar um jogo novo, ler primeiro o
+[GUIA-NOVO-JOGO.md](GUIA-NOVO-JOGO.md).
+
+| Pasta | O que tem |
+| --- | --- |
+| `ResgateGalactico/server/` | Módulos do servidor (`games/<jogo>/server`). |
+| `ResgateGalactico/server/Models/` | Modelos feitos por código: ETs (Grey, Mantis, Reptiliano, Nórdico, Tall White, Orelhudo, Yeti, Pé Grande, Dama Geada), estação espacial e árvores. |
+| `ResgateGalactico/client/` | Módulos do cliente (`games/<jogo>/client`). |
+| `ResgateGalactico/shared/` | `Config.exemplo.luau` (todos os números do jogo; os Ids dos produtos estão a 0), `Traducoes.luau`, `AnimalRig.luau`. |
+| `ResgateGalactico/kit/` | O kit base como está neste jogo (`src/` e `default.project.json`). |
+| `ResgateGalactico/icones/` | Scripts PowerShell que geram ícones e capas com o Chrome/Edge. |
+
+## Peças que se levam sozinhas (pouca ou nenhuma dependência)
+
+| Ficheiro | Para que serve | Do que precisa |
+| --- | --- | --- |
+| `client/Idioma.luau` + `shared/Traducoes.luau` | Mostra o jogo em inglês/espanhol conforme o idioma da conta. Vigia todos os textos do ecrã e troca-os pela tabela; o resto do jogo continua escrito em português. | Só da tabela. Chamar `Idioma.start()` no início do cliente. |
+| `client/Foto.luau` | Modo foto (tecla P): esconde painéis, letreiros e nomes para tirar capturas limpas. | Nada. |
+| `icones/gerar.ps1` | Ícones 512×512 de produtos e passes, a partir de uma lista (emoji, título, cores). | Chrome ou Edge instalado. |
+| `icones/gerar-fotos.ps1` | Ícone e capas do jogo a partir de capturas (recorta e põe o título). | Capturas em `fontes/` tiradas com o modo foto. |
+| `server/Models/*.luau` | Modelos de ETs montados por código, com esqueleto para animar. | `Models/Parts.luau` e `Models/Biped.luau`; a animação está no `server/Rig.luau`. |
+| `client/Jato.luau` | Mochila a jato: subir, planar, combustível, altura máxima. | `Config.Jato` e os atributos do jogador escritos pelo `Stats`. |
+| `server/Daily.luau` + `client/DailyUI.luau` | Recompensa diária de 7 dias. | `Config.Daily`, `Stats`, `Remotes`. |
+
+## Sistemas que vêm em conjunto
+
+| Sistema | Ficheiros | Notas |
+| --- | --- | --- |
+| Caçadores nos caminhos | `server/Hunters.luau`, `server/Aliens.luau`, `server/Rig.luau`, `client/VisionCone.luau` | 9 comportamentos (emboscada, teletransporte, investida, cerco em matilha…), visão em cone, ouvido, patrulha, e temperamento por indivíduo (Direto, Antecipa, Corta, Flanqueia, Arisco). Números em `Config.Hunters`. |
+| Chefes de planeta | `server/Boss.luau` | Vagueia, ruge, persegue, voa e sopra fogo ou gelo. Números em `Config.Bosses`. |
+| Animais importados | `server/Animals.luau`, `server/Creatures.luau`, `shared/AnimalRig.luau`, `client/CreatureAnim.luau` | Anima modelos da pasta `ServerStorage.Animals` (por juntas ou por ossos). |
+| Cavar | `server/Dig.luau`, `client/Mounds.luau` | Covas em bloco, uma criatura por cova, tamanho conforme o animal. |
+| Loja e Robux | `server/Shop.luau`, `client/ShopUI.luau`, `server/Upgrades.luau`, `client/UpgradeBoards.luau`, `server/Rebirth.luau`, `client/Catalog.luau` | Produtos e passes em `Config.Monetization` (Id = 0 esconde a compra). |
+| Mundo | `server/World.luau`, `server/Travel.luau`, `server/Events.luau`, `server/Cold.luau`, `client/Weather.luau` | Mapa todo feito por código: estação, planetas, caminhos com fendas e barreiras. |
+| Zoo e laboratório | `server/Zoo.luau`, `server/Lab.luau`, `server/Carry.luau`, `client/FeedFx.luau` | Renda por segundo, renda offline, alimentar, vender, prémios de coleção. |

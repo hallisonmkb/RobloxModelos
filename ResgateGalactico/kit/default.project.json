@@ -1,0 +1,20 @@
+{
+  "name": "resgate-galactico",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Game": { "$path": "games/resgate-galactico/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" },
+      "Game": { "$path": "games/resgate-galactico/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" },
+        "GameClient": { "$path": "games/resgate-galactico/client" }
+      }
+    }
+  }
+}
