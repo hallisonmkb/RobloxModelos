@@ -2,7 +2,8 @@
 -- Limpeza de scripts de terceiros (backdoors de modelos da Toolbox).
 -- NÃO é sincronizado pelo Rojo: é para colar na Command Bar do Studio, em modo de edição.
 -- Apaga a pasta "Ant Life Ragdolls" e todos os scripts que não sejam do kit/jogo
--- (Server, Game, Shared, Client). Ctrl+Z desfaz tudo de uma vez.
+-- (Server, Game, Shared, Client, GameClient e ReplicatedFirst > Carregamento). Ctrl+Z desfaz tudo
+-- de uma vez.
 -- Correr de novo sempre que inserir um modelo da Toolbox.
 
 local CHS = game:GetService("ChangeHistoryService")
@@ -16,6 +17,7 @@ local OURS = {
 	RS:FindFirstChild("Game"),
 	SPS and SPS:FindFirstChild("Client"),
 	SPS and SPS:FindFirstChild("GameClient"), -- interface dos jogos com pasta própria no cliente
+	game:GetService("ReplicatedFirst"):FindFirstChild("Carregamento"), -- tela de carregamento (Céu Neon)
 }
 local function isOurs(i: Instance): boolean
 	for _, r in OURS do
