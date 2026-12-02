@@ -75,28 +75,54 @@ if shown == 0 then
 	print("   nenhum")
 end
 
--- 3. Vidros no rés-do-chão (peças meio transparentes na parte de baixo do modelo), por grupo.
+-- 3. Tamanho do modelo e os nomes de peças mais usados.
 local cf, ext = model:GetBoundingBox()
 local bottom = cf.Position.Y - ext.Y / 2
-local band = math.max(ext.Y * 0.12, 8)
-local groups: { [Instance]: number } = {}
+print(`Tamanho do modelo: {math.floor(ext.X)} x {math.floor(ext.Y)} x {math.floor(ext.Z)} studs`)
+local names: { [string]: number } = {}
+for _, d in model:GetDescendants() do
+	if d:IsA("BasePart") then
+		names[d.Name] = (names[d.Name] or 0) + 1
+	end
+end
+local list = {}
+for n, c in names do
+	table.insert(list, { n = n, c = c })
+end
+table.sort(list, function(a, b)
+	return a.c > b.c
+end)
+local top = {}
+for i = 1, math.min(25, #list) do
+	table.insert(top, `{list[i].n} ({list[i].c})`)
+end
+print(`Nomes das peças (quantas): {table.concat(top, ", ")}`)
+
+-- 4. Vidros (material Glass ou meio transparentes) na parte de baixo do modelo, por grupo.
+local band = math.max(ext.Y * 0.3, 15)
+local groups: { [Instance]: { n: number, lo: number, hi: number, name: string } } = {}
 for _, d in model:GetDescendants() do
 	if
 		d:IsA("BasePart")
-		and d.Transparency > 0.1
-		and d.Transparency < 0.98
+		and (d.Material == Enum.Material.Glass or (d.Transparency > 0.05 and d.Transparency < 0.98))
 		and d.Position.Y - bottom < band
 	then
 		local parent = d.Parent :: Instance
-		groups[parent] = (groups[parent] or 0) + 1
+		local g = groups[parent] or { n = 0, lo = math.huge, hi = -math.huge, name = d.Name }
+		groups[parent] = g
+		g.n += 1
+		local y = d.Position.Y - bottom
+		g.lo, g.hi = math.min(g.lo, y), math.max(g.hi, y)
 	end
 end
-print(`Vidros no rés-do-chão (até {math.floor(band)} studs do fundo), por grupo:`)
+print(`Vidros até {math.floor(band)} studs do fundo, por grupo:`)
 shown = 0
-for parent, n in groups do
+for parent, g in groups do
 	if shown < 25 then
 		shown += 1
-		print(`   {parent:GetFullName()}: {n} vidro(s)`)
+		print(
+			`   {parent:GetFullName()}: {g.n} vidro(s) "{g.name}", de {math.floor(g.lo)} a {math.floor(g.hi)} studs de altura`
+		)
 	end
 end
 if shown == 0 then
