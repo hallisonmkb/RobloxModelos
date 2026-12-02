@@ -47,12 +47,19 @@ if #picked > 0 then
 end
 
 -- 2. Nomes que parecem de porta dentro do modelo.
+-- Procura primeiro em ServerStorage > Cenario e, se não estiver lá, no Workspace.
 local folder = ServerStorage:FindFirstChild("Cenario")
 local model = folder and folder:FindFirstChild(NOME)
 if not model or not model:IsA("Model") then
-	print(`Não achei ServerStorage > Cenario > {NOME}`)
-	return
+	model = workspace:FindFirstChild(NOME)
+	if model and model:IsA("Model") then
+		print(`{NOME} não está em ServerStorage > Cenario: uso o do Workspace`)
+	else
+		print(`Não achei {NOME} em ServerStorage > Cenario nem no Workspace`)
+		return
+	end
 end
+assert(model and model:IsA("Model"))
 local shown = 0
 print(`Nomes parecidos com porta em {NOME}:`)
 for _, d in model:GetDescendants() do
