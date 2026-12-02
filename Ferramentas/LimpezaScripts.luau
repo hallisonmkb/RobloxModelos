@@ -6,6 +6,13 @@
 -- de uma vez.
 -- Correr de novo sempre que inserir um modelo da Toolbox.
 
+-- Só com o Play parado: durante o Play apagava os scripts do próprio Roblox (câmara, controlos) desse
+-- teste e não limpava nada no lugar (aconteceu a 02/12/2026).
+if game:GetService("RunService"):IsRunning() then
+	warn("[Limpeza] o Play está ligado: carregue em Stop e corra a limpeza outra vez. Nada foi apagado.")
+	return
+end
+
 local CHS = game:GetService("ChangeHistoryService")
 local SSS = game:GetService("ServerScriptService")
 local RS = game:GetService("ReplicatedStorage")
