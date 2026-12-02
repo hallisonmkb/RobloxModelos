@@ -59,7 +59,7 @@ if not model or not model:IsA("Model") then
 		return
 	end
 end
-assert(model and model:IsA("Model"))
+assert(model and model:IsA("Model"), "modelo em falta")
 local shown = 0
 print(`Nomes parecidos com porta em {NOME}:`)
 for _, d in model:GetDescendants() do
