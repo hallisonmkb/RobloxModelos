@@ -138,6 +138,12 @@ Roblox e só mudam com a camada 1.
   `Config.Sounds`; limitar a repetição com um intervalo mínimo por tipo de som.
 - **Mapa feito pelo servidor**: mudanças no mapa só aparecem depois de parar e voltar a dar
   Play.
+- **Tudo repetido no Workspace e o jogo a travar, só no Studio** (Céu Neon, 02/12/2026): teclas do
+  jogo com Ctrl disparam atalhos do Studio durante o Play. Ctrl+A seleciona tudo e Ctrl+D duplica
+  (a cidade inteira, só no cliente). Sinais: cópias só no cliente, a subir uma de cada vez, pastas a
+  azul no Explorer e contornos azuis no mundo. Não usar Ctrl como tecla do jogo no Studio (dar outra
+  tecla quando `RunService:IsStudio()`), e pôr `Archivable = false` nas pastas que o servidor cria.
+  Antes de culpar o streaming ou o código, perguntar que teclas estavam premidas quando aconteceu.
 
 ## 8. Como trabalhar com o dono do projeto
 
