@@ -138,6 +138,11 @@ Roblox e só mudam com a camada 1.
   `Config.Sounds`; limitar a repetição com um intervalo mínimo por tipo de som.
 - **Mapa feito pelo servidor**: mudanças no mapa só aparecem depois de parar e voltar a dar
   Play.
+- **Mexer nas juntas do boneco do jogador não faz nada** (Céu Neon, 03/12/2026): os bonecos R15
+  novos vêm com 0 `Motor6D`; as juntas são `AnimationConstraint`, ligadas por `Attachment0` e
+  `Attachment1`. Código que procura `Motor6D` (ombros, pescoço) não encontra nada e falha em silêncio.
+  Procurar os dois tipos e, antes de tentar outra solução, escrever no Output quantas juntas de cada
+  tipo o boneco tem.
 - **Tudo repetido no Workspace e o jogo a travar, só no Studio** (Céu Neon, 02/12/2026): teclas do
   jogo com Ctrl disparam atalhos do Studio durante o Play. Ctrl+A seleciona tudo e Ctrl+D duplica
   (a cidade inteira, só no cliente). Sinais: cópias só no cliente, a subir uma de cada vez, pastas a
